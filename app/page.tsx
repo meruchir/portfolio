@@ -1,93 +1,126 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Braces,
+  ChartNoAxesCombined,
+  Code2,
+  Database,
+  Github,
+  Linkedin,
+  Network,
+  Radar,
+  ShieldCheck,
+  Sparkles,
+  UsersRound,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const projects = [
-  {
-    number: "01",
-    name: "ASTRA AI",
-    type: "AI · ENGINEERING PRODUCTIVITY",
-    description:
-      "Exploring practical AI workflows that help engineering teams turn complex operational knowledge into clearer, faster decisions.",
-    tags: ["Applied AI", "Developer experience", "Workflow design"],
-    accent: "violet",
-  },
-  {
-    number: "02",
-    name: "Performance Support Marketplace",
-    type: "PLATFORM · PERFORMANCE ENGINEERING",
-    description:
-      "A platform concept for making performance expertise, reusable guidance, and engineering support easier to discover and apply.",
-    tags: ["Platform thinking", "Performance", "Enablement"],
-    accent: "lime",
-  },
-  {
-    number: "03",
-    name: "CTN & ATLAS",
-    type: "SYSTEMS · TECHNICAL LEADERSHIP",
-    description:
-      "Selected work spanning systems engineering, cross-team technical direction, and the tools that make complex work more observable.",
-    tags: ["Distributed systems", "Observability", "Technical strategy"],
-    accent: "blue",
-  },
+const focusAreas = [
+  { icon: Radar, title: "Observability & diagnosis", body: "Bring signals together to understand what a system is doing and where to look next." },
+  { icon: Database, title: "Performance engineering", body: "Find constraints across application, database, and infrastructure layers." },
+  { icon: UsersRound, title: "Technical leadership", body: "Give teams a clear path through complex, high-pressure engineering work." },
 ];
 
-const principles = [
-  ["01", "Measure what matters", "Start with user and business outcomes. Use the right signals to find the real constraint."],
-  ["02", "Make systems legible", "Turn complexity into shared understanding, clear ownership, and practical next steps."],
-  ["03", "Multiply the team", "Build tools and practices that make great engineering repeatable across teams."],
+const playbook = [
+  ["01", "Stabilize & listen", "Clarify the user impact, scope, and immediate priorities before changing the system."],
+  ["02", "Follow the signal", "Combine telemetry, code paths, and system behavior to test the most useful hypotheses."],
+  ["03", "Align on the fix", "Bring the right engineers together and make tradeoffs and ownership clear."],
+  ["04", "Make learning last", "Turn findings into durable guidance, better tooling, and stronger engineering habits."],
+];
+
+const impact = [
+  { icon: ShieldCheck, label: "RELIABILITY", title: "Restore confidence under pressure", body: "Lead cross-functional investigations that bring customer impact and system health back into focus." },
+  { icon: Braces, label: "ENGINEERING TOOLS", title: "Make expertise easier to apply", body: "Shape practical tools and shared guidance that help engineers diagnose issues and move work forward." },
+  { icon: Network, label: "TECHNICAL LEADERSHIP", title: "Help teams solve the whole problem", body: "Connect application behavior, data, and infrastructure so improvements hold up in real conditions." },
+];
+
+const projects = [
+  { code: "A", label: "AI · ENGINEERING PRODUCTIVITY", title: "ASTRA AI", body: "Exploring practical AI workflows that make engineering knowledge easier to find, apply, and improve.", tone: "violet" },
+  { code: "P", label: "PLATFORM · PERFORMANCE", title: "Performance Support Marketplace", body: "A concept for connecting engineers with reusable performance guidance and expertise when it matters.", tone: "cyan" },
+  { code: "S", label: "SYSTEMS · OPERATIONS", title: "CTN & ATLAS", body: "Selected systems work focused on clearer operational insight and more repeatable engineering workflows.", tone: "blue" },
+];
+
+const career = [
+  { dates: "2021 — PRESENT", role: "Staff Performance Engineer", company: "ServiceNow", location: "United States · Global teams", details: "Technical leadership across performance, reliability, customer escalations, and engineering enablement." },
+  { dates: "2013 — 2021", role: "Software & Performance Engineering", company: "Tata Consultancy Services", location: "India · United States", details: "Progressive engineering roles spanning software delivery, enterprise performance, and platform modernization." },
+];
+
+const toolkit = [
+  { icon: ChartNoAxesCombined, title: "Observability", items: ["Metrics, logs & traces", "Dashboards & alerting", "Root cause analysis"] },
+  { icon: Database, title: "Performance", items: ["Load & capacity testing", "Database performance", "JVM & runtime analysis"] },
+  { icon: Code2, title: "Engineering", items: ["Java & SQL", "Scripting & automation", "Linux & distributed systems"] },
 ];
 
 export default function Home() {
   return (
     <main>
-      <div className="site-shell">
+      <div className="page-glow page-glow-one" aria-hidden="true" />
+      <div className="page-glow page-glow-two" aria-hidden="true" />
+      <div className="site-shell" id="top">
         <header className="topbar">
-          <a className="wordmark" href="#top" aria-label="Ruchir home"><span className="wordmark-mark">r.</span><span>RUCHIR</span></a>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            <a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#about">About</a>
+          <a className="brand" href="#top" aria-label="Ruchir Verma home"><span className="brand-mark">RV</span><span>RUCHIR VERMA</span></a>
+          <nav className="main-nav" aria-label="Main navigation">
+            <a href="#focus">Focus</a><a href="#playbook">Playbook</a><a href="#impact">Impact</a><a href="#journey">Journey</a><a href="#toolkit">Toolkit</a>
           </nav>
-          <a className="nav-contact" href="#contact">Let&apos;s talk <ArrowUpRight size={15} /></a>
+          <a className="nav-cta" href="#contact">Let&apos;s connect <ArrowUpRight size={15} /></a>
         </header>
 
-        <section className="hero" id="top">
+        <section className="hero" id="overview">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="status-dot" /> STAFF PERFORMANCE ENGINEER <span className="eyebrow-sep">/</span> TECHNICAL LEAD</div>
-            <h1>I make complex<br />systems <span className="serif-accent">feel simple.</span></h1>
-            <p className="hero-intro">I work at the intersection of performance, platforms, and people—helping teams build systems that are faster, more resilient, and easier to understand.</p>
-            <div className="hero-actions"><Button asChild className="button-primary"><a href="#work">Explore selected work <ArrowDownRight size={16} /></a></Button><a className="text-link" href="#about">A little about me <ArrowRight size={15} /></a></div>
+            <div className="hero-kicker"><span className="live-dot" /> PERFORMANCE &amp; RELIABILITY LEADER</div>
+            <h1>Safeguarding performance when <span>every millisecond shapes trust.</span></h1>
+            <p className="hero-lede">I bring observability, systems thinking, and steady technical leadership to the moments when performance matters most.</p>
+            <div className="hero-actions">
+              <Button asChild className="btn-primary"><a href="#contact">Partner with me <ArrowUpRight size={16} /></a></Button>
+              <a className="btn-secondary" href="https://www.linkedin.com/in/ruchirverma11/" target="_blank" rel="noreferrer">View LinkedIn <ArrowUpRight size={15} /></a>
+            </div>
+            <div className="hero-proof"><div><strong>Performance</strong><span>engineering</span></div><i /><div><strong>Reliability</strong><span>leadership</span></div><i /><div><strong>Global</strong><span>collaboration</span></div></div>
           </div>
-          <div className="hero-visual" aria-label="Abstract systems performance visualization">
-            <div className="visual-label top-label"><span>FIG. 01</span><span>SYSTEMS IN MOTION</span></div>
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-            <div className="visual-core"><span className="core-cross">+</span><span className="core-caption">SIGNAL<br />OVER NOISE</span></div>
-            <div className="node node-a" /><div className="node node-b" /><div className="node node-c" /><div className="node node-d" />
-            <div className="visual-coordinates">37°25&apos; N<br />122°08&apos; W</div>
-            <div className="visual-label bottom-label"><span>PERFORMANCE</span><span>LATENCY ↓ &nbsp; CLARITY ↑</span></div>
+          <div className="hero-portrait-wrap">
+            <div className="portrait-halo" aria-hidden="true" />
+            <div className="portrait-frame"><Image src="/images/ruchir-verma.jpeg" alt="Ruchir Verma" fill priority sizes="(max-width: 760px) 80vw, 40vw" /></div>
+            <div className="portrait-note"><span className="note-dot" /><span>PERFORMANCE · PEOPLE · SYSTEMS</span></div>
+            <div className="floating-card"><div className="floating-icon"><Sparkles size={17} /></div><div><strong>Signal to outcome</strong><span>Clarity in complex systems</span></div></div>
+            <div className="hero-coordinate">ENGINEERING<br />WITH INTENT <ArrowDownRight size={18} /></div>
           </div>
-          <div className="hero-index"><span>01 — 04</span><span>SCROLL TO EXPLORE</span><div className="index-line" /></div>
+          <a className="scroll-cue" href="#focus"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
         </section>
 
-        <section className="signal-strip" aria-label="Areas of focus">
-          <span>WHAT I WORK ON</span><div className="signal-items"><b>Performance engineering</b><i>✳</i><b>Distributed systems</b><i>✳</i><b>AI &amp; developer tools</b><i>✳</i><b>Technical leadership</b></div>
+        <section className="focus-section section-block" id="focus">
+          <div className="section-heading"><div><span className="eyebrow">WHERE I MAKE A DIFFERENCE</span><h2>Calm in the complex.<br /><em>Clear on what matters.</em></h2></div><p>I help teams connect the technical details to a practical path forward—for the system and the people who depend on it.</p></div>
+          <div className="focus-grid">{focusAreas.map(({ icon: Icon, title, body }, index) => <article className="focus-card glass-card" key={title}><div className="card-topline"><span>0{index + 1}</span><Icon size={19} /></div><h3>{title}</h3><p>{body}</p><span className="card-orb" aria-hidden="true" /></article>)}</div>
         </section>
 
-        <section className="work-section section-pad" id="work">
-          <div className="section-heading"><div><div className="eyebrow muted-eyebrow">A FEW THINGS I&apos;VE HELPED SHAPE</div><h2>Selected <span className="serif-accent">work.</span></h2></div><p>Complex challenges, made actionable. A selection of initiatives across engineering, AI, and systems.</p></div>
-          <div className="project-list">{projects.map((project) => <article className={`project-card accent-${project.accent}`} key={project.number}>
-            <div className="project-number">{project.number}</div><div className="project-content"><div className="eyebrow project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="project-graphic" aria-hidden="true"><div className="graphic-ring ring-one"/><div className="graphic-ring ring-two"/><div className="graphic-ring ring-three"/><div className="graphic-center">{project.number}</div></div><span className="project-arrow"><ArrowUpRight size={19}/></span>
-          </article>)}</div>
-          <p className="privacy-note"><span>↗</span> Work is described at a public-safe level. Details and internal measurements remain with the teams who own them.</p>
+        <section className="playbook-section section-block" id="playbook">
+          <div className="section-heading centered"><span className="eyebrow">A PRACTICAL RESPONSE PLAYBOOK</span><h2>From first signal<br />to <em>steady state.</em></h2><p>A repeatable way to move through ambiguity without losing sight of the customer or the system.</p></div>
+          <div className="playbook-grid">{playbook.map(([number, title, body]) => <article className="playbook-step" key={number}><span className="step-number">{number}</span><div className="step-line" /><h3>{title}</h3><p>{body}</p></article>)}</div>
         </section>
 
-        <section className="approach-section section-pad" id="approach"><div className="approach-top"><div><div className="eyebrow">HOW I THINK ABOUT THE WORK</div><h2>Good engineering<br />changes the <span className="serif-accent">trajectory.</span></h2></div><p className="approach-lede">Performance is a property of the whole system: its architecture, its feedback loops, and the people who operate it.</p></div>
-          <div className="principles">{principles.map(([number, title, description]) => <article className="principle" key={number}><span className="principle-number">{number}</span><div><h3>{title}</h3><p>{description}</p></div><span className="principle-mark">↗</span></article>)}</div>
+        <section className="impact-section section-block" id="impact">
+          <div className="section-heading"><div><span className="eyebrow">IMPACT, AT A GLANCE</span><h2>Better systems.<br /><em>Stronger teams.</em></h2></div><p>My work is about more than a single fix: it’s about helping engineering teams build confidence and sustain the gains.</p></div>
+          <div className="impact-grid">{impact.map(({ icon: Icon, label, title, body }) => <article className="impact-card glass-card" key={label}><div className="impact-icon"><Icon size={19} /></div><span className="eyebrow">{label}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
+          <div className="projects-heading"><span className="eyebrow">SELECTED INITIATIVES</span><span>Engineering ideas, made useful <ArrowRight size={14} /></span></div>
+          <div className="projects-grid">{projects.map((project) => <article className={`project-card project-${project.tone}`} key={project.code}><div className="project-art"><div className="project-art-ring ring-a"/><div className="project-art-ring ring-b"/><div className="project-art-core">{project.code}</div><span className="project-art-cross">+</span></div><div className="eyebrow">{project.label}</div><h3>{project.title}</h3><p>{project.body}</p><span className="project-link-mark"><ArrowUpRight size={16} /></span></article>)}</div>
+          <p className="safe-copy"><ShieldCheck size={14} /> Project summaries stay high-level while you review details for public sharing.</p>
         </section>
 
-        <section className="about-section section-pad" id="about"><div className="about-orbit" aria-hidden="true"><div className="about-orbit-ring"/><div className="about-orbit-ring inner"/><div className="about-monogram">R<span>.</span></div><span className="orbit-label label-one">ENGINEERING</span><span className="orbit-label label-two">LEADERSHIP</span><span className="orbit-label label-three">LEARNING</span></div><div className="about-copy"><div className="eyebrow">THE PERSON BEHIND THE PROFILER</div><h2>Curious by nature.<br /><span className="serif-accent">Practical by design.</span></h2><p>I&apos;m a Staff Performance Engineer and technical lead focused on the places where engineering rigor meets real-world impact. I enjoy finding the hidden bottleneck, making the tradeoffs visible, and helping teams move forward with confidence.</p><p>Outside of work, I&apos;m pursuing graduate studies in computer science at Georgia Tech, with a focus on machine learning. The same curiosity drives both: understand how things work, then make them work better.</p><div className="about-links"><a href="https://www.linkedin.com/in/YOUR_LINKEDIN_HANDLE" target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a><a href="https://github.com/YOUR_GITHUB_HANDLE" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a></div></div></section>
+        <section className="journey-section section-block" id="journey">
+          <div className="section-heading"><div><span className="eyebrow">CAREER JOURNEY</span><h2>A career built around<br /><em>how systems behave.</em></h2></div><p>From hands-on performance work to guiding teams through complex engineering challenges.</p></div>
+          <div className="timeline">{career.map((item, index) => <article className="timeline-item" key={item.company}><div className="timeline-rail"><span className="timeline-dot" /><span className="timeline-line" /></div><div className="timeline-dates">{item.dates}</div><div className="timeline-content"><span className="timeline-index">0{index + 1}</span><h3>{item.role}</h3><div className="timeline-company">{item.company}<span> · </span>{item.location}</div><p>{item.details}</p></div></article>)}</div>
+        </section>
 
-        <section className="education-band"><span className="eyebrow">ALWAYS A STUDENT</span><div className="education-main"><span className="education-icon">GT</span><div><h3>Georgia Institute of Technology</h3><p>Online M.S. in Computer Science <span>·</span> Machine Learning specialization</p></div></div><a href="https://omscs.gatech.edu/" target="_blank" rel="noreferrer" aria-label="Georgia Tech OMSCS"><ArrowUpRight size={18}/></a></section>
+        <section className="toolkit-section section-block" id="toolkit">
+          <div className="section-heading centered"><span className="eyebrow">TOOLS ARE ONLY PART OF THE STORY</span><h2>Fluent across the <em>stack.</em></h2><p>A practical toolkit for seeing the whole system, finding constraints, and helping teams act.</p></div>
+          <div className="toolkit-grid">{toolkit.map(({ icon: Icon, title, items }) => <article className="toolkit-card glass-card" key={title}><div className="toolkit-icon"><Icon size={18} /></div><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
+          <div className="education-card"><div className="education-seal">GT</div><div><span className="eyebrow">ALWAYS LEARNING</span><h3>Georgia Institute of Technology</h3><p>Online M.S. in Computer Science · Machine Learning</p></div><a href="https://omscs.gatech.edu/" target="_blank" rel="noreferrer" aria-label="Georgia Tech OMSCS"><ArrowUpRight size={18} /></a></div>
+        </section>
 
-        <footer className="footer" id="contact"><div className="footer-top"><div><div className="eyebrow">HAVE A GOOD PROBLEM?</div><h2>Let&apos;s make it<br /><span className="serif-accent">perform.</span></h2></div><a className="footer-email" href="mailto:YOUR_EMAIL_HERE"><span><Mail size={16}/> Get in touch</span><ArrowUpRight size={18}/></a></div><div className="footer-bottom"><a className="wordmark" href="#top"><span className="wordmark-mark">r.</span><span>RUCHIR</span></a><span>Built with care, curiosity, and a healthy respect for p99.</span><span>© 2026 Ruchir</span></div></footer>
+        <section className="principles-band"><div className="principles-title"><span className="eyebrow">HOW I LEAD</span><h2>Good engineering<br /><em>is a team sport.</em></h2></div><div className="principle-list"><div><span>01</span><p><strong>Make data human.</strong> Turn telemetry into a story people can act on.</p></div><div><span>02</span><p><strong>Design for flow.</strong> Build performance into the way teams deliver.</p></div><div><span>03</span><p><strong>Learn out loud.</strong> Use hard problems to strengthen systems and teams.</p></div></div></section>
+
+        <footer className="footer" id="contact"><div className="footer-card"><div className="footer-copy"><span className="eyebrow">LET&apos;S BUILD WHAT&apos;S NEXT</span><h2>Need a guide through<br />your next <em>challenge?</em></h2><p>Let&apos;s talk about performance, reliability, and helping engineering teams do their best work.</p></div><a className="footer-contact" href="https://www.linkedin.com/in/ruchirverma11/" target="_blank" rel="noreferrer"><span><Linkedin size={17} /> Start a conversation</span><ArrowUpRight size={19} /></a></div><div className="footer-bottom"><a className="brand" href="#top"><span className="brand-mark">RV</span><span>RUCHIR VERMA</span></a><span>Performance · Reliability · Engineering leadership</span><div className="social-links"><a href="https://www.linkedin.com/in/ruchirverma11/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a><a href="https://github.com/meruchir" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a></div><span>© 2026 Ruchir Verma</span></div></footer>
       </div>
     </main>
   );

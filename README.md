@@ -1,30 +1,20 @@
-# Ruchir — personal portfolio
+# Ruchir Verma portfolio
 
-A dark, responsive portfolio starter built with Next.js, Tailwind CSS 4, and Lucide icons. Project descriptions are intentionally public-safe and do not disclose employer-sensitive metrics or internal details.
+A responsive Next.js portfolio based on the supplied navy, violet, and cyan design. It uses Tailwind CSS 4 and a small shadcn-style Button component. The portrait is in `public/images/ruchir-verma.jpeg`.
 
-## Personalize before publishing
-
-- Replace `YOUR_EMAIL_HERE` in `app/page.tsx` with the address you want recruiters to use.
-- Replace the LinkedIn and GitHub URLs in `app/page.tsx` with your profile links.
-- Review the name, title, project descriptions, and education details in `app/page.tsx` for accuracy and preferred wording.
-- Update the title and description in `app/layout.tsx` if desired.
-
-## Run locally
-
-Install a current Node.js LTS release, then run:
+## Local development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` to preview. To create a production build, run `npm run build`.
+Open `http://localhost:3000`. Run `npm run build` before publishing to create a production build.
 
-## Publish on a free Vercel subdomain
+## Publish updates
 
-1. Create a GitHub repository and push this project to its `main` branch.
-2. Sign in to Vercel with GitHub and import the repository.
-3. Keep the detected Next.js build settings and select the free Hobby plan.
-4. Deploy. Vercel will assign a `*.vercel.app` address and redeploy when changes reach the connected branch.
+Push the changes to the GitHub repository connected to Vercel. Vercel will create a preview deployment for the branch and update the production site when changes reach the configured production branch.
 
-No custom domain is required to launch.
+## Content review
+
+The project descriptions intentionally stay high-level. Review every project name and description for public sharing, then add approved outcomes, metrics, résumé links, or contact details as desired. LinkedIn and GitHub links currently point to the profiles supplied with the design.

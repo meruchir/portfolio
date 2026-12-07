@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ruchir — Performance Engineer & Technical Lead",
+  title: "Ruchir Verma — Performance & Reliability Leader",
   description:
-    "Staff-level performance engineering, systems thinking, and technical leadership. Selected work across AI, developer tooling, and machine learning.",
+    "Ruchir Verma is a performance and reliability leader working across observability, systems engineering, and technical leadership.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
