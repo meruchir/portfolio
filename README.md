@@ -1,20 +1,16 @@
 # Ruchir Verma portfolio
 
-A responsive Next.js portfolio based on the supplied navy, violet, and cyan design. It uses Tailwind CSS 4 and a small shadcn-style Button component. The portrait is in `public/images/ruchir-verma.jpeg`.
+This Next.js site follows the supplied portfolio design: the original navy and violet palette, portrait-led hero, navigation, impact cards, career timeline, toolkit, and contact layout.
 
-## Local development
+## Project files
 
-```sh
-npm install
-npm run dev
-```
+- `app/portfolio-markup.html` — page sections and copy adapted from the supplied design.
+- `app/portfolio.css` — original stylesheet, with responsive and accessibility fixes.
+- `components/portfolio-markup.tsx` — mobile navigation, timeline keyboard interaction, and current-year labels.
+- `public/images/Ruchir_Verma.jpeg` — portrait used by the page.
 
-Open `http://localhost:3000`. Run `npm run build` before publishing to create a production build.
+Some employer-specific metrics and internal details were generalized to keep the public version safe. Review the copy and add only details approved for public sharing. The résumé action currently points to the contact section; add a résumé file or another destination if you want to offer downloads.
 
-## Publish updates
+## Run and publish
 
-Push the changes to the GitHub repository connected to Vercel. Vercel will create a preview deployment for the branch and update the production site when changes reach the configured production branch.
-
-## Content review
-
-The project descriptions intentionally stay high-level. Review every project name and description for public sharing, then add approved outcomes, metrics, résumé links, or contact details as desired. LinkedIn and GitHub links currently point to the profiles supplied with the design.
+Run locally with `npm install` and `npm run dev`. Push reviewed changes to the GitHub branch connected to Vercel; Vercel will build a preview or production deployment based on the branch configuration.
